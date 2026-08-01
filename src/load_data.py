@@ -1,34 +1,17 @@
-"""
-Load Dataset Module
-"""
-
 import pandas as pd
-from config.config import DATA_PATH
 
+train = pd.read_csv("data/train.csv")
+transactions = pd.read_csv("data/transactions.csv")
+stores = pd.read_csv("data/stores.csv")
+holidays = pd.read_csv("data/holidays_events.csv")
+oil = pd.read_csv("data/oil.csv")
 
-def load_dataset():
+print("=" * 60)
+print("Datasets Loaded Successfully")
+print("=" * 60)
 
-    try:
-
-        df = pd.read_csv(DATA_PATH)
-
-        print("=" * 60)
-        print("Dataset Loaded Successfully")
-        print("=" * 60)
-
-        return df
-
-    except Exception as e:
-
-        print("Error :", e)
-
-        return None
-
-
-if __name__ == "__main__":
-
-    data = load_dataset()
-
-    if data is not None:
-
-        print(data.head())
+print("Train:", train.shape)
+print("Transactions:", transactions.shape)
+print("Stores:", stores.shape)
+print("Holidays:", holidays.shape)
+print("Oil:", oil.shape)
