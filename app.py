@@ -1,28 +1,39 @@
-"""
-Main Application
-"""
+import streamlit as st
+import pandas as pd
+import joblib
 
-from src.load_data import load_dataset
-from src.preprocessing import clean_dataset
+st.set_page_config(
+    page_title="Sales Demand Forecasting",
+    page_icon="📈",
+    layout="wide"
+)
 
+st.title("📈 Sales Demand Forecasting System")
+st.write("Predict future sales using the trained XGBoost model.")
 
-def main():
+# Load trained model
+model = joblib.load("models/best_model.pkl")
 
-    print("=" * 70)
+# Load feature-engineered dataset
+df = pd.read_csv("data/feature_engineered.csv")
 
-    print(" SALES & DEMAND FORECASTING SYSTEM ")
+# Features only
+X = df.drop("sales", axis=1)
 
-    print("=" * 70)
+st.subheader("Sample Input Data")
+st.dataframe(X.head())
 
-    dataset = load_dataset()
+selected_index = st.number_input(
+    "Select Row Number",
+    min_value=0,
+    max_value=len(X) - 1,
+    value=0,
+    step=1
+)
 
-    if dataset is not None:
+sample = X.iloc[[selected_index]]
 
-        dataset = clean_dataset(dataset)
+prediction = model.predict(sample)
 
-        print("\nProject Setup Completed Successfully")
-
-
-if __name__ == "__main__":
-
-    main()
+st.subheader("Prediction Result")
+st.success(f"Predicted Sales: {prediction[0]:.2f}")
